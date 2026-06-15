@@ -1,0 +1,4 @@
+# Large binaries are distributed as GitHub Release assets, not committed to the repo
+# (each exceeds GitHub's 100 MB per-file limit).
+*.exe
+*.zip
