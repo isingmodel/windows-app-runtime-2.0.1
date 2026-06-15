@@ -1,61 +1,78 @@
-# Windows App Runtime 2.0.1 (Windows App SDK 2.0.1)
+# Windows App Runtime 2.0.1 (Windows App SDK 2.0.1) — x64, split archive
 
-Mirror of the **official Microsoft** Windows App Runtime **2.0.1** standalone installers and
-redistributable, hosted here so they can be downloaded on a machine that can only reach GitHub.
+Mirror of the **official Microsoft** Windows App Runtime **2.0.1** standalone installer for **x64**,
+committed directly into this repo so it can be downloaded on a machine that can only reach the
+`github.com` domain (no access to Release-asset / `objects.githubusercontent.com` downloads).
 
 MSIX package version: **2.0.1.0** (satisfies a `>= 2.0.1.0` dependency on the 2.0 runtime family).
 
-> These files are unmodified copies of Microsoft's official downloads from
+> This is an unmodified copy of Microsoft's official `WindowsAppRuntimeInstall-x64.exe` from
 > <https://aka.ms/windowsappsdk> (Windows App SDK 2.0.1, released 2026-04-29).
-> Verify the SHA-256 hashes below before installing.
+> Verify the SHA-256 hash below before installing.
 
-## Downloads
+The installer is **~102 MB**, which exceeds GitHub's 100 MB per-file limit, so it is committed as
+three split binary parts. The `.exe` is already compressed, so the parts are not further
+compressible — splitting is only to satisfy the size limit.
 
-Get them from the [**Releases**](../../releases/latest) page (they are too large to live in the repo itself).
+## Parts
 
-| Architecture | File | What it is |
-| --- | --- | --- |
-| x64 (most PCs) | `WindowsAppRuntimeInstall-x64.exe` | Standalone installer |
-| x86 (32-bit)   | `WindowsAppRuntimeInstall-x86.exe` | Standalone installer |
-| ARM64 (Snapdragon / ARM PCs) | `WindowsAppRuntimeInstall-arm64.exe` | Standalone installer |
-| all arches | `Microsoft.WindowsAppRuntime.Redist.2.0.zip` | ZIP of the raw `.msix` packages + license + installer |
+| file | size |
+|------|------|
+| `WindowsAppRuntimeInstall-x64.exe.part-aa` | ~45 MB |
+| `WindowsAppRuntimeInstall-x64.exe.part-ab` | ~45 MB |
+| `WindowsAppRuntimeInstall-x64.exe.part-ac` | ~12 MB |
 
-If you're unsure of the architecture, pick **x64**. On the Windows machine, run:
-`echo %PROCESSOR_ARCHITECTURE%` (AMD64 = x64, ARM64 = arm64, x86 = x86).
+Download all three (use the **Download raw file** button on each file's GitHub page, or click
+**Code → Download ZIP** to get the whole repo).
+
+## Reassemble
+
+**Windows (cmd):**
+
+```bat
+copy /b WindowsAppRuntimeInstall-x64.exe.part-aa + WindowsAppRuntimeInstall-x64.exe.part-ab + WindowsAppRuntimeInstall-x64.exe.part-ac WindowsAppRuntimeInstall-x64.exe
+```
+
+**Windows (PowerShell):**
+
+```powershell
+cmd /c copy /b WindowsAppRuntimeInstall-x64.exe.part-aa + WindowsAppRuntimeInstall-x64.exe.part-ab + WindowsAppRuntimeInstall-x64.exe.part-ac WindowsAppRuntimeInstall-x64.exe
+```
+
+**macOS / Linux:**
+
+```sh
+cat WindowsAppRuntimeInstall-x64.exe.part-* > WindowsAppRuntimeInstall-x64.exe
+```
+
+## Verify integrity (SHA-256)
+
+The reassembled file must match this SHA-256:
+
+```
+8b3164dacac14650a45ce7b1990a8a43ca4427a5a4751abc5611978e75df2810
+```
+
+```powershell
+Get-FileHash .\WindowsAppRuntimeInstall-x64.exe -Algorithm SHA256   # Windows
+```
+
+```sh
+shasum -a 256 WindowsAppRuntimeInstall-x64.exe                      # macOS/Linux
+```
 
 ## Install
 
-### Easiest — standalone installer
-1. Download the `.exe` matching your architecture from Releases.
-2. Verify the hash (see below).
-3. Double-click it, or from an elevated terminal run:
+1. Reassemble and verify the `.exe` as above.
+2. Double-click it, or from an elevated terminal run:
    ```
    WindowsAppRuntimeInstall-x64.exe
    ```
    Add `--quiet` for a silent install.
 
-### Raw MSIX packages (the ZIP)
-1. Download and extract `Microsoft.WindowsAppRuntime.Redist.2.0.zip`.
-2. Inside you'll find per-architecture folders with the `.msix` packages and a license file.
-3. Either run the bundled `WindowsAppRuntimeInstall.exe`, or install the packages with PowerShell:
-   ```powershell
-   Add-AppxPackage -Path .\Microsoft.WindowsAppRuntime.2.0.msix
-   ```
-   (Sideloading must be enabled; provisioning the bundled license may also be required.)
-
-## Verify integrity (SHA-256)
-
-On Windows (PowerShell):
-```powershell
-Get-FileHash .\WindowsAppRuntimeInstall-x64.exe -Algorithm SHA256
-```
-
-| File | SHA-256 |
-| --- | --- |
-| `WindowsAppRuntimeInstall-x64.exe` | `8b3164dacac14650a45ce7b1990a8a43ca4427a5a4751abc5611978e75df2810` |
-| `WindowsAppRuntimeInstall-x86.exe` | `aaae335b2c363a963b8570ab074ab124e4f96bac56c4f08485020b0c0c423e00` |
-| `WindowsAppRuntimeInstall-arm64.exe` | `7eba97f3e5e256abc7c9aa8696ea3b2b4d25ffede1451e18194ca390846718f9` |
-| `Microsoft.WindowsAppRuntime.Redist.2.0.zip` | `fdad383673b388762bfb4dfecd173e0f38531cdab1f14668953424082b743612` |
+> This installer is for **x64** PCs (the vast majority). On the target machine,
+> `echo %PROCESSOR_ARCHITECTURE%` should print `AMD64`. For `x86` or `ARM64` machines, download the
+> matching installer directly from Microsoft (link below).
 
 ## Source / license
 
@@ -64,4 +81,4 @@ Original downloads and documentation:
 - 2.0 release notes: <https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0>
 
 The Windows App Runtime is © Microsoft and redistributed under Microsoft's terms. This repo only
-re-hosts the unmodified official binaries for convenience.
+re-hosts the unmodified official x64 binary for convenience.

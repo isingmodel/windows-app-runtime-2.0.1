@@ -1,4 +1,5 @@
-# Large binaries are distributed as GitHub Release assets, not committed to the repo
-# (each exceeds GitHub's 100 MB per-file limit).
+# The installer is committed as split <100 MB binary parts (*.part-*), which are tracked.
+# Do not commit the reassembled installer or the redist ZIP — each exceeds GitHub's 100 MB limit.
 *.exe
 *.zip
+/tmp/
